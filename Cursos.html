@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Cursos - Mockup</title>
+<style>
+    /* Estilos minimalistas y funcionales */
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f4f4f5; margin: 0; padding: 20px; color: #18181b; }
+    .container { max-width: 800px; margin: auto; background: white; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; border-bottom: 2px solid #e4e4e7; padding-bottom: 8px; font-size: 1.5em; }
+    h3 { margin-top: 0; font-size: 1.1em; color: #3f3f46; }
+    .panel { border: 1px solid #e4e4e7; padding: 16px; border-radius: 6px; margin-bottom: 24px; background-color: #fafafa; }
+    .form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+    .form-group.row { flex-direction: row; align-items: center; gap: 12px; margin-bottom: 0; }
+    label { font-weight: 600; margin-bottom: 4px; font-size: 0.9em; }
+    input[type="text"] { padding: 8px; border: 1px solid #d4d4d8; border-radius: 4px; font-family: monospace; font-size: 14px; width: 100%; max-width: 250px; }
+    input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+    
+    /* Botones */
+    .btn-group { display: flex; gap: 10px; margin-top: 16px; }
+    button { padding: 8px 16px; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 0.9em; transition: 0.2s; }
+    button.primary { background-color: #000000; color: white; }
+    button.primary:hover { background-color: #27272a; }
+    button.secondary { background-color: #e4e4e7; color: #18181b; }
+    button.secondary:hover { background-color: #d4d4d8; }
+    button.action { background-color: transparent; border: 1px solid #d4d4d8; padding: 4px 8px; font-size: 0.8em; }
+    
+    /* Tabla */
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; }
+    th, td { border: 1px solid #e4e4e7; padding: 10px; text-align: left; font-size: 0.9em; }
+    th { background-color: #f4f4f5; }
+    td code { font-family: monospace; font-weight: bold; }
+    
+    /* Etiquetas de Estado */
+    .badge { padding: 4px 8px; border-radius: 12px; font-size: 0.8em; font-weight: bold; }
+    .badge.active { background-color: #dcfce7; color: #166534; }
+    .badge.inactive { background-color: #f3f4f6; color: #374151; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gestión de Cursos (Módulo Jefe de Departamento)</h2>
+
+    <!-- RF#2: Búsqueda -->
+    <div class="panel">
+        <h3>Búsqueda de Cursos (RF#2)</h3>
+        <div class="form-group row">
+            <input type="text" placeholder="Ej: ING-2026" id="search-input">
+            <button class="primary">Buscar</button>
+            <button class="secondary">Mostrar Todos</button>
+        </div>
+        <small style="color: #71717a; display: block; margin-top: 8px;">* Dejar en blanco y hacer clic en "Mostrar Todos" para listar el registro completo.</small>
+    </div>
+
+    <!-- RF#1 y RF#2: Formulario de Alta / Modificación -->
+    <div class="panel">
+        <h3>Alta / Edición de Curso (RF#1)</h3>
+        <div class="form-group">
+            <label for="cod_curso">Código del Curso</label>
+            <input type="text" id="cod_curso" placeholder="Introduce código alfanumérico">
+        </div>
+        <div class="form-group row">
+            <input type="checkbox" id="es_actual">
+            <label for="es_actual" style="margin-bottom: 0; cursor: pointer;">Marcar como curso actual</label>
+        </div>
+        <div class="btn-group">
+            <button class="primary">Guardar / Dar de Alta</button>
+            <button class="secondary">Limpiar Campos</button>
+        </div>
+    </div>
+
+    <!-- Resultados de la búsqueda -->
+    <h3>Resultados de Búsqueda</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Código (<code>cod_curso</code>)</th>
+                <th>Estado (<code>es_actual</code>)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>SOFT-ENG-3</code></td>
+                <td><span class="badge active">Sí (Actual)</span></td>
+                <td><button class="action">Modificar</button></td>
+            </tr>
+            <tr>
+                <td><code>MATH-101</code></td>
+                <td><span class="badge inactive">No</span></td>
+                <td><button class="action">Modificar</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
